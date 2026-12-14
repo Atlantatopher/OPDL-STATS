@@ -2,6 +2,7 @@ package com.opdl.api.stats.controller;
 
 import com.opdl.api.stats.exception.ResourceNotFoundException;
 import com.opdl.api.stats.model.Bar;
+import com.opdl.api.stats.model.DuplicateSeasonRequest;
 import com.opdl.api.stats.model.Player;
 import com.opdl.api.stats.model.Player;
 import com.opdl.api.stats.repository.PlayerRepository;
@@ -60,6 +61,11 @@ public class PlayerController {
     @PostMapping("/registerPlayers")
     public List<Player> createPlayers(@RequestBody List<Player> players) {
         return playerRepository.saveAll(players);
+    }
+
+    @PostMapping("/players/duplicate")
+    public List<Player> duplicatePlayers(@RequestBody DuplicateSeasonRequest request) {
+        return playerService.duplicatePlayers(request.sourceSeasonId(), request.targetSeasonId());
     }
 
 

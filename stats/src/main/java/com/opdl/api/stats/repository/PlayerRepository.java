@@ -12,6 +12,8 @@ public interface PlayerRepository extends JpaRepository<Player, Long>, JpaSpecif
 
     Optional<List<Player>> findBySeasonId(long seasonId);
 
+    Optional<List<Player>> findBySeasonIdOrderById(long seasonId);
+
     Optional<Player> findByIdAndSeasonId(long id, long seasonId);
 
     Optional<List<Player>> findBySeasonIdAndTeam(long seasonId, Team team);
