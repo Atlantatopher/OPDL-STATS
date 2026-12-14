@@ -61,6 +61,11 @@ public class BarController {
         return barRepository.saveAll(bars);
     }
 
+    @PostMapping("/bars/duplicate/{sourceSeasonId}/{targetSeasonId}")
+    public List<Bar> duplicateBars(@PathVariable Long sourceSeasonId, @PathVariable Long targetSeasonId) {
+        return barService.duplicateBars(sourceSeasonId, targetSeasonId);
+    }
+
     // get Bar by id rest api
     @GetMapping("/bar/{id}")
     public ResponseEntity<Bar> getBarById(@PathVariable Long id) {

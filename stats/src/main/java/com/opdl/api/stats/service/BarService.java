@@ -1,13 +1,15 @@
 package com.opdl.api.stats.service;
 
 import com.opdl.api.stats.exception.ResourceNotFoundException;
+import com.opdl.api.stats.model.Address;
 import com.opdl.api.stats.model.Bar;
 import com.opdl.api.stats.repository.BarRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -35,5 +37,40 @@ public class BarService {
             // do we want to throw an error or return everything in teh DB. Not wanting to return everything in the DB.
         }
         return results;
+    }
+
+    @Transactional
+    public List<Bar> duplicateBars(long sourceSeasonId, long targetSeasonId) {
+        List<Bar> sourceBars = barRepository.findBySeasonId(sourceSeasonId)
+                .orElse(Collections.emptyList());
+
+        List<Bar> duplicatedBars = sourceBars.stream()
+                .map(bar -> copyForSeason(bar, targetSeasonId))
+                .toList();
+
+        return barRepository.saveAll(duplicatedBars);
+    }
+
+    private Bar copyForSeason(Bar source, long targetSeasonId) {
+        Bar duplicate = new Bar();
+        duplicate.setSeasonId(targetSeasonId);
+        duplicate.setBarName(source.getBarName());
+        duplicate.setNumBoards(source.getNumBoards());
+        duplicate.setNumTeams(source.getNumTeams());
+        duplicate.setOwnerName(source.getOwnerName());
+        duplicate.setEmailAddress(source.getEmailAddress());
+        duplicate.setPhoneNumber(source.getPhoneNumber());
+
+        Address sourceAddress = source.getAddress();
+        if (sourceAddress != null) {
+            duplicate.setAddress(new Address(
+                    sourceAddress.getAddressLine(),
+                    sourceAddress.getCity(),
+                    sourceAddress.getStateCode(),
+                    sourceAddress.getZipCode(),
+                    sourceAddress.getCountryCode()));
+        }
+
+        return duplicate;
     }
 }
