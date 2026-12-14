@@ -16,6 +16,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static com.opdl.api.stats.SeasonConstants.CURRENT_SEASON_ID;
+
 @CrossOrigin
 @RestController
 @RequestMapping("/api/v1/")
@@ -39,8 +41,7 @@ public class PlayerController {
     // get all Players
     @GetMapping("/players/email")
     public Map<String, String> getAllPlayersEmail(){
-        long seasonId = 6;
-        List<Player> players =  playerRepository.findBySeasonId(seasonId).orElse(new ArrayList<>());
+        List<Player> players =  playerRepository.findBySeasonId(CURRENT_SEASON_ID).orElse(new ArrayList<>());
         Map<String, String> results = new HashMap<>();
         players.stream().filter(player -> (null != player && null != player.getEmailAddress() && !player.getEmailAddress().isEmpty())).forEach(player -> { results.put(player.getEmailAddress(), player.getPlayerName());});
         return results;
@@ -48,9 +49,8 @@ public class PlayerController {
 
     @GetMapping("/owners/email")
     public Map<String, String> getAllOwnerEmail(){
-        long seasonId = 6;
         Bar barQuery = new Bar();
-        barQuery.setSeasonId(seasonId);
+        barQuery.setSeasonId(CURRENT_SEASON_ID);
         List<Bar> owners =  barService.getquery(barQuery);
         Map<String, String> results = new HashMap<>();
         owners.stream().filter(owner -> (null != owner && null != owner.getEmailAddress() && !owner.getEmailAddress().isEmpty())).forEach(owner -> { results.put(owner. getEmailAddress(), owner.getOwnerName());});

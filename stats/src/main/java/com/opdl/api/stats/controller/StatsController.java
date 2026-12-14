@@ -14,6 +14,8 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
+import static com.opdl.api.stats.SeasonConstants.CURRENT_SEASON_ID;
+
 @CrossOrigin
 @RestController
 @RequestMapping("/api/v1/")
@@ -203,9 +205,8 @@ public class StatsController {
     @GetMapping("/stats/players/eligible")
     public ResponseEntity<ArrayList<HashMap<String, String>>> getPlayerEligibilty() {
         ArrayList<HashMap<String, String>> results = new ArrayList<>();
-        long currentSeason = 6;
         Player playerQuery = new Player();
-        playerQuery.setSeasonId(currentSeason);
+        playerQuery.setSeasonId(CURRENT_SEASON_ID);
         ArrayList<Player> players = (ArrayList<Player>) playerService.getquery(playerQuery);
         ArrayList<Player> eligiblePlayers = new ArrayList<>();
         Collections.sort(players);

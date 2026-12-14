@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
 
+import static com.opdl.api.stats.SeasonConstants.CURRENT_SEASON_ID;
+
 @CrossOrigin
 @RestController
 @RequestMapping("/api/v1/")
@@ -90,9 +92,8 @@ public class QualityController {
     @GetMapping("/quality/player")
     public ResponseEntity<List<HashMap<String, String>>> getPlayersWithQuality(){
         List<HashMap<String, String>> qualities =  new ArrayList<HashMap<String, String>>();
-        long seasonId = 6;
         try {
-            qualities = qualityService.getPlayersWithQuality(seasonId);
+            qualities = qualityService.getPlayersWithQuality(CURRENT_SEASON_ID);
         } catch (ResourceNotFoundException e) {
             System.out.println(e.getMessage());
         }
@@ -110,9 +111,8 @@ public class QualityController {
     @GetMapping("/quality/player/ninemark")
     public ResponseEntity<ArrayList<HashMap<String, String>>> getPlayersWithNineMarks(){
         ArrayList<HashMap<String, String>> results =  new ArrayList<HashMap<String, String>>();
-        long seasonId = 6;
         try {
-            results = qualityService.getPlayersWithNineMark(seasonId);
+            results = qualityService.getPlayersWithNineMark(CURRENT_SEASON_ID);
         } catch (ResourceNotFoundException e) {
             System.out.println(e.getMessage());
         }
@@ -131,9 +131,8 @@ public class QualityController {
     @GetMapping("/quality/player/toneighty")
     public ResponseEntity<ArrayList<HashMap<String, String>>> getPlayersWithTonEighty(){
         ArrayList<HashMap<String, String>> results =  new ArrayList<HashMap<String, String>>();
-        long seasonId = 6;
         try {
-            results = qualityService.getPlayersWithTonEighty(seasonId);
+            results = qualityService.getPlayersWithTonEighty(CURRENT_SEASON_ID);
         } catch (ResourceNotFoundException e) {
             System.out.println(e.getMessage());
         }
@@ -152,9 +151,8 @@ public class QualityController {
     @GetMapping("/quality/player/corks")
     public ResponseEntity<ArrayList<HashMap<String, String>>> getPlayersWithCorks(){
         ArrayList<HashMap<String, String>> results =  new ArrayList<HashMap<String, String>>();
-        long seasonId = 6;
         try {
-            results = qualityService.getPlayersWithCorks(seasonId);
+            results = qualityService.getPlayersWithCorks(CURRENT_SEASON_ID);
         } catch (ResourceNotFoundException e) {
             System.out.println(e.getMessage());
         }
@@ -173,9 +171,8 @@ public class QualityController {
     @GetMapping("/quality/team")
     public ResponseEntity<List<HashMap<String, String>>> getAllTeamsWithQuality(){
         List<HashMap<String, String>> results = new ArrayList<>();
-        long currentSeason = 6;
         Team  query = new Team();
-        query.setSeasonId(currentSeason);
+        query.setSeasonId(CURRENT_SEASON_ID);
         List<Team> teams = teamService.getquery(query);
         teams.forEach(team -> {
             results.add(qualityService.calcutlateTeamQuality(team.getId(), team.getTeamName()));
