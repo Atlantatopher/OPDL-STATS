@@ -47,9 +47,12 @@ public class MatchService {
 
     public Match getHeadToHeadMatch(long seasonId, Team homeTeam, Team awayTeam){
         Match result = new Match();
+        Team homeTeamID = new Team(homeTeam.getId());
+        Team awayTeamID = new Team(awayTeam.getId());
         if(seasonId < 1 || homeTeam == null || awayTeam == null)
                 return result;
-        result = matchRepository.findBySeasonIdAndHomeTeamAndAwayTeamAndPostponedByEquals(seasonId, homeTeam, awayTeam, 0L).orElse(result);
+        result = matchRepository.findBySeasonIdAndHomeTeamAndAwayTeam(seasonId, homeTeamID, awayTeamID).orElse(result);
+        if(result.getId() == 0) result = matchRepository.findBySeasonIdAndHomeTeamAndAwayTeam(seasonId, awayTeamID, homeTeamID).orElse(result);
         if(result.getId() > 0){
              calculateScore(result);
         }
