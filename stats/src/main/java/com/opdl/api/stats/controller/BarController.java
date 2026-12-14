@@ -2,7 +2,7 @@ package com.opdl.api.stats.controller;
 
 import com.opdl.api.stats.exception.ResourceNotFoundException;
 import com.opdl.api.stats.model.Bar;
-import com.opdl.api.stats.model.DuplicateBarsRequest;
+import com.opdl.api.stats.model.DuplicateSeasonRequest;
 import com.opdl.api.stats.repository.BarRepository;
 import com.opdl.api.stats.service.BarService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -63,7 +63,7 @@ public class BarController {
     }
 
     @PostMapping("/bars/duplicate")
-    public List<Bar> duplicateBars(@RequestBody DuplicateBarsRequest request) {
+    public List<Bar> duplicateBars(@RequestBody DuplicateSeasonRequest request) {
         return barService.duplicateBars(request.sourceSeasonId(), request.targetSeasonId());
     }
 

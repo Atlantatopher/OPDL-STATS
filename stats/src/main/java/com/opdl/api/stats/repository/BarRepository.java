@@ -11,5 +11,7 @@ public interface BarRepository extends JpaRepository<Bar, Long> {
 
     Optional<List<Bar>> findBySeasonId(long seasonId);
 
+    Optional<List<Bar>> findBySeasonIdOrderById(long seasonId);
+
     Optional<Bar> findByIdAndSeasonId(long id, long seasonId);
 }

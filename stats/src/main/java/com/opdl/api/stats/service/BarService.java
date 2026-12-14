@@ -41,7 +41,7 @@ public class BarService {
 
     @Transactional
     public List<Bar> duplicateBars(long sourceSeasonId, long targetSeasonId) {
-        List<Bar> sourceBars = barRepository.findBySeasonId(sourceSeasonId)
+        List<Bar> sourceBars = barRepository.findBySeasonIdOrderById(sourceSeasonId)
                 .orElse(Collections.emptyList());
 
         List<Bar> duplicatedBars = sourceBars.stream()
