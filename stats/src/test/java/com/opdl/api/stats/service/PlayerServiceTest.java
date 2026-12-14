@@ -81,4 +81,24 @@ class PlayerServiceTest {
         assertEquals(List.of(), duplicates);
         verify(playerRepository, never()).saveAll(anyList());
     }
+
+    @Test
+    void getPlayersByTeamAndSeasonOrdersCaptainsThenCoCaptainsThenMembers() {
+        Team team = new Team(44);
+        Player memberZ = new Player(4, 2025, "Zoe Member", null, null, "Member", false, team);
+        Player coCaptain = new Player(1, 2025, "Co-Captain", null, null, "Co-Captain", false, team);
+        Player captainZ = new Player(2, 2025, "Zoe Captain", null, null, "Captain", false, team);
+        Player memberA = new Player(3, 2025, "Alice Member", null, null, "Member", false, team);
+        Player captainA = new Player(8, 2025, "Alice Captain", null, null, "Captain", false, team);
+        when(playerRepository.findBySeasonIdAndTeam(2025L, team))
+                .thenReturn(Optional.of(List.of(memberZ, coCaptain, captainZ, memberA, captainA)));
+
+        Player query = new Player();
+        query.setSeasonId(2025);
+        query.setTeam(team);
+        List<Player> players = playerService.getquery(query);
+
+        assertEquals(List.of(8L, 2L, 1L, 3L, 4L),
+                players.stream().map(Player::getId).toList());
+    }
 }

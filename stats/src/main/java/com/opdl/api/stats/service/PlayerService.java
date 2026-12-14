@@ -46,6 +46,10 @@ public class PlayerService {
             results.addAll(playerRepository.findBySeasonIdAndTeam(playerQuery.getSeasonId(), playerQuery.getTeam()).stream().findAny()
                     .orElseThrow(() -> new ResourceNotFoundException("Player not exist with bar id : " + playerQuery.getTeam().getId()
                             + " and season id : " + playerQuery.getSeasonId())));
+            results.sort(Comparator
+                    .comparingInt((Player player) -> playerRoleOrder(player.getPlayerType()))
+                    .thenComparing(Player::getPlayerName,
+                            Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER)));
         } else if(hasPlayerId && hasSeasonId){
             results.add(playerRepository.findByIdAndSeasonId(playerQuery.getId(), playerQuery.getSeasonId())
                     .orElseThrow(() -> new ResourceNotFoundException("Player not exist with id : " + playerQuery.getTeam().getId()
@@ -60,6 +64,16 @@ public class PlayerService {
             // do we want to throw an error or return everything in teh DB. Not wanting to return everything in the DB.
         }
         return results;
+    }
+
+    private int playerRoleOrder(String playerType) {
+        if ("Captain".equals(playerType)) {
+            return 0;
+        }
+        if ("Co-Captain".equals(playerType)) {
+            return 1;
+        }
+        return 2;
     }
 
     public List<Player> saveAll(List<Player> players) {
